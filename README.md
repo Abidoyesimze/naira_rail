@@ -2,7 +2,7 @@
 
 **Give an AI agent a wallet that does two things for you: pay Nigerian bank accounts in naira, and move USDC from Stellar to Base, Arbitrum or Ethereum. Its limits can't be broken, because they live in smart contracts on Stellar, not in its prompt.**
 
-Built for **Stellar Hacks: Full Orbit**. Running on **Stellar mainnet**. Naira payouts by [CowryPay](https://cowrypay.xyz).
+Built for **Stellar Hacks: Full Orbit**. Running on **Stellar mainnet**.
 
 ---
 
