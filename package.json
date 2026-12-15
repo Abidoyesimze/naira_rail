@@ -1,0 +1,17 @@
+{
+  "name": "nairarail",
+  "private": true,
+  "description": "Agent wallets on Stellar that can pay Nigerian bank accounts in naira, within limits the owner sets on-chain.",
+  "packageManager": "pnpm@10.18.2",
+  "scripts": {
+    "contracts:test": "cd contracts && cargo test",
+    "contracts:build": "cd contracts && stellar contract build",
+    "payout:dev": "pnpm --filter @nairarail/payout-service dev",
+    "payout:test": "pnpm --filter @nairarail/payout-service test",
+    "agent:dev": "pnpm --filter @nairarail/agent dev",
+    "agent:test": "pnpm --filter @nairarail/agent test"
+  },
+  "engines": {
+    "node": ">=22.13"
+  }
+}
