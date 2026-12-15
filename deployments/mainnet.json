@@ -1,0 +1,41 @@
+{
+  "network": "mainnet",
+  "networkPassphrase": "Public Global Stellar Network ; September 2015",
+  "deployedBy": "GB4KHIMYVOYSIU7B4WMHJF73I4TXPJHNQF7KUHNNW4RZLGPCXJVRCC3C",
+  "contracts": {
+    "recipientGuardPolicy": {
+      "contractId": "CA4EOFYFKIHPTPZ6QTLVC2DI4KVEPZFJS4C6WVYWEHALE5QZK4DLHXSV",
+      "wasmHash": "9605138a98a5cd0578fac02dff72a1248df62b3484756f63f2c466373335e56d",
+      "source": "OpenZeppelin stellar-contracts v0.9.0-rc.1 (1f88887), contracts/recipient-guard-policy",
+      "uploadTx": "73bd34c398fab4f27f1546f14b3ee9e903d0c9583db3806c250b588ba00544e1",
+      "deployTx": "b53dee67e4552682855d938fc4c89586ec06ecb7b3d4f1d61b4d3d98fae13d24",
+      "deployedAt": "2026-12-10"
+    },
+    "bridgeGuardPolicy": {
+      "contractId": "CDQJ5V5DVKSU62XUGEO2C6W4XIZ5D72RWBKBIB5WSXMJUH7MCNBGGNDO",
+      "wasmHash": "2e0ae5c8df8062a351f4e413036e75ad5b79e70c4be1a0476e181301d95eab51",
+      "source": "contracts/bridge-guard-policy (built with stellar-cli 25.2.0, soroban contract build --optimize)",
+      "deployedBy": "GBHRLLA77HM74FNVOR7R5YDCL3MYWKYERTDSIWZ4YN4WMIYI5SJGZRHB",
+      "uploadTx": "c7725ab4711e19053923616688e4004adbbda6a8912b0b37df9072f1474581e0",
+      "deployTx": "38c4a493511a21d83cef7e23255fb9de89d7fcf196b5c6cdb5635500ed93f414",
+      "deployedAt": "2026-12-10",
+      "note": "Lets an agent burn USDC with Circle CCTP only to owner-approved (domain, recipient) pairs, through Circle's Forwarding Service, under a fee cap and a rolling daily limit. CCTP TokenMessengerMinter: CAE2G5Z77UP7GYPYGFOWFGW7C7J6I4YP2AFGSADRKQY62SYUFLPNFTXL"
+    }
+  },
+  "reused": {
+    "smartAccountWasmHash": "c514d35ea67eaea9bfc1fb3327854c0c06111bc1ddebd4fe217c504c1004b9e1",
+    "spendingLimitPolicy": "CDB2CVES2QMAL73US4EEAM43B4V3MBEP4K6I2UM7XZ25O4GGQE5CY3UG",
+    "webauthnVerifier": "CB7HENHJ7NF34I5FFXQK7D5I3WWQRGB5O5XO77D3NXMT7LM7LOKRQ5YR",
+    "note": "OpenZeppelin v0.8.0 contracts already on mainnet, uploaded by github.com/stellar/smart-account-kit"
+  },
+  "tokens": {
+    "USDC": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+    "USDT0": "CBSJZEIO5C7KC2SF3MKSNXXJSW5G3VTNBX4ATMKUI3B2MR4JKM4R26YF"
+  },
+  "payoutAccount": {
+    "address": "GAONBGM6IGKB3DLGCCA2I4HM34C7GTHY5SM2BBLXMKVEMEVQYBIRSFVO",
+    "note": "Bank addresses are M-addresses on this account (one muxed ID per bank account). Trusts USDC and USDT0.",
+    "createTx": "222e797444a328140260cac3705b51e21f40c4f4bf34b8bc1ed750c84e46c9b7",
+    "trustlinesTx": "306ca9f69148839aeec237ed9a4dca41ee7b6e793ff63b35b2703c9d1e9c289a"
+  }
+}
