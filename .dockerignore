@@ -1,0 +1,11 @@
+**/node_modules
+**/data
+**/*.db
+**/*.db-*
+**/.env
+**/.env.*
+!**/.env.example
+contracts/target
+frontend/.cert
+frontend/dist
+.git
