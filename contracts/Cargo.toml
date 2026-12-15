@@ -1,0 +1,35 @@
+[workspace]
+resolver = "2"
+members = ["account", "spending-limit-policy", "recipient-guard-policy", "bridge-guard-policy", "webauthn-verifier"]
+
+[workspace.package]
+edition = "2021"
+license = "MIT"
+version = "0.1.0"
+authors = ["CowryPay"]
+repository = "https://github.com/CowryPay/nairarail"
+
+[workspace.dependencies]
+soroban-sdk = "28.0.0"
+# OpenZeppelin Stellar Contracts, pinned to the v0.9.0-rc.1 commit, the first
+# that ships the recipient_guard policy. It's a release candidate, so check
+# its audit status before trusting it with large amounts. The contracts in this workspace are
+# OpenZeppelin's examples (MIT, see LICENSE-OpenZeppelin), renamed.
+stellar-accounts = { git = "https://github.com/OpenZeppelin/stellar-contracts", rev = "1f88887cacd8b4788226db406dbee32527293858" }
+stellar-contract-utils = { git = "https://github.com/OpenZeppelin/stellar-contracts", rev = "1f88887cacd8b4788226db406dbee32527293858" }
+hex-literal = "1.0.0"
+p256 = "0.13.2"
+
+[profile.release]
+opt-level = "z"
+overflow-checks = true
+debug = 0
+strip = "symbols"
+debug-assertions = false
+panic = "abort"
+codegen-units = 1
+lto = true
+
+# Mainnet charges rent on compiled code; "s" compiles this one smaller than "z".
+[profile.release.package.bridge-guard-policy]
+opt-level = "s"
