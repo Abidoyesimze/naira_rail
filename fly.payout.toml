@@ -1,0 +1,37 @@
+app = "nairarail-payout"
+primary_region = "lhr"
+
+[build]
+  dockerfile = "Dockerfile"
+  [build.args]
+    SERVICE = "payout-service"
+
+[env]
+  AGENT_PUBLIC_KEY = "GA6C6DWIWFUARO33MJMH6G7N24HERJU72RAQ7S3B24KWJEGWTOIZVKF7"
+  DB_PATH = "/data/payout-service-mainnet.db"
+  MODE = "live"
+  PORT = "8787"
+  STELLAR_NETWORK = "mainnet"
+  TRUST_PROXY = "1"
+
+[[mounts]]
+  source = "data"
+  destination = "/data"
+
+[http_service]
+  internal_port = 8787
+  force_https = true
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[http_service.checks]]
+    grace_period = "20s"
+    interval = "30s"
+    method = "GET"
+    timeout = "5s"
+    path = "/health"
+
+[[vm]]
+  memory = "512mb"
+  cpus = 1
