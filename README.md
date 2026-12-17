@@ -174,7 +174,7 @@ The contract tests run against the **exact bytecode deployed on mainnet** ([`con
 - [ ] The agent bridges USDC to Base
 - [ ] Direct bridging through the bridge guard
 
-**Tests:** contracts (run against the mainnet bytecode), payout service (74 tests), agent (67 tests).
+**Tests:** contracts (run against the mainnet bytecode), payout service (83 tests), agent (67 tests).
 
 ---
 
@@ -194,15 +194,36 @@ A public landing page at `/` explains the idea; the app lives at `/app`.
 
 ---
 
+## Tech stack
+
+| Layer | Tools |
+|---|---|
+| **Blockchain** | Stellar mainnet, Soroban smart contracts in Rust (`soroban-sdk`), Stellar CLI |
+| **Contracts** | [OpenZeppelin Stellar Contracts](https://github.com/OpenZeppelin/stellar-contracts): smart account, spending limit, passkey (WebAuthn) verifier, and the recipient guard we deployed; plus our own **bridge guard** policy |
+| **Wallet** | [Stellar smart-account kit](https://github.com/stellar/smart-account-kit), passkeys (WebAuthn), a fee relayer in the payout service |
+| **Cross-chain** | [Circle CCTP](https://developers.circle.com/cctp) with Circle's Forwarding Service (Stellar → Base, Arbitrum, Ethereum) |
+| **Naira off-ramp** | [CowryPay](https://cowrypay.xyz) (USDC and USDT0 to Nigerian bank accounts) |
+| **AI agent** | Claude via the Anthropic SDK (`@anthropic-ai/sdk`), with tool use; Node.js, TypeScript, Express |
+| **Payout service** | Node.js, TypeScript, Express, SQLite (`node:sqlite`), `@stellar/stellar-sdk`, Zod |
+| **Frontend** | React, TypeScript, Vite, Tailwind CSS, installable PWA |
+| **Data sources** | Stellar RPC, Horizon, the Mercury smart-account indexer (behind our `/indexer`), Circle's Iris API |
+| **Testing** | Rust contract tests against the mainnet bytecode, Vitest for the payout service and the agent |
+| **Hosting** | Vercel (app), Fly.io (payout service and agent) |
+| **Tooling** | pnpm workspaces, `tsx` |
+
+---
+
 ## Repo tour
 
 | Folder | What's in it |
 |---|---|
 | [`contracts/`](contracts/) | Soroban contracts: our `bridge-guard-policy`, the `recipient-guard-policy` we deployed, and the OpenZeppelin smart account, spending limit and passkey verifier they build on, with tests for every rule above. |
 | [`agent/`](agent/) | The agent service (`POST /chat`): Claude with nine tools (wallet overview, bank accounts, naira rate, pay, payment history, bridge options, bridge quote, bridge, bridge history), and the code that checks, signs and submits. |
-| [`payout-service/`](payout-service/) | Bank and bridge addresses, the transfer watcher, naira payouts through CowryPay, CCTP burns for bridge addresses, the fee relayer and a read-only RPC proxy. |
+| [`payout-service/`](payout-service/) | Bank and bridge addresses, the transfer watcher, naira payouts through CowryPay, CCTP burns for bridge addresses, the fee relayer, a read-only RPC proxy and the wallet lookup (`/indexer`). |
 | [`frontend/`](frontend/) | The landing page and the wallet app (React, Vite, Tailwind, the Stellar smart-account kit). |
 | [`deployments/`](deployments/) | Mainnet addresses and transaction hashes. |
+
+**Where it runs:** the app on [Vercel](https://nairarail.vercel.app), the payout service and the agent on [Fly.io](https://fly.io), one instance each with its SQLite database on a persistent volume. Setup for Railway, Fly and Vercel: [`DEPLOY.md`](DEPLOY.md).
 
 ---
 
@@ -259,10 +280,18 @@ The chain checks the same limits again. Anyone who knows a wallet's address can 
 
 The browser never holds an RPC key or a fee-paying key. The payout service proxies read-only RPC calls (it does not forward `sendTransaction`) and pays fees only for:
 
-- creating a NairaRail wallet: one per IP address (IPv6 counted per /64), at most 50 a day across everyone;
+- creating a NairaRail wallet: up to 10 per IP address (IPv6 counted per /64), since many mobile networks share one address among many users, and at most 50 a day across everyone;
 - calls signed by wallets it created, to the wallet itself or to NairaRail's tokens and policy contracts, up to 200 a day per wallet.
 
 It bids the going Soroban inclusion fee (from recent fee stats, capped), so transactions aren't dropped when ledgers are full.
+</details>
+
+<details>
+<summary><b>Opening your wallet on another device</b></summary>
+
+Passkeys sync between your devices, but the browser's record of which wallet belongs to the passkey doesn't. On a new device, the smart-account kit asks an indexer for the wallet's creation record (the transaction that created it, its ledger and its code), then checks all of it on-chain before connecting.
+
+The public indexer sometimes has a new wallet but not its creation record, and then the wallet can't be opened. So the payout service answers that lookup itself at `/indexer`, for every wallet its relayer created: it already logs each creation transaction, and it saves each new wallet's creation ledger and code while Stellar RPC still has the transaction. Everything else, including the rule listing on the Limits tab, goes to the public indexer unchanged. The kit still verifies the record on-chain, so a wrong answer can only fail to connect, never open someone else's wallet.
 </details>
 
 <details>
